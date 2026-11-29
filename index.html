@@ -6,68 +6,79 @@
 <title>Snored Art Online</title>
 <style>
   * { box-sizing: border-box; }
-  body { background:#121212; color:#e0e0e0; font-family:"Microsoft JhengHei",sans-serif; margin:0; padding:12px; min-height:100vh; display:flex; flex-direction:column; align-items:center; }
-  .header-bar { width:100%; max-width:1120px; text-align:center; margin-bottom:10px; }
-  h1 { font-style:italic; border-bottom:2px solid #2e8b78; padding-bottom:6px; margin:0 0 4px; font-size:24px; color:#fff; }
-  .tip { font-size:12px; color:#888; }
-  .main-grid { width:100%; max-width:1120px; display:grid; grid-template-columns: 1fr 1.15fr; gap:14px; align-items:start; }
-  @media (max-width: 768px) { .main-grid { grid-template-columns: 1fr; } }
-  .col-box { background:#1a1a1a; border:1px solid #333; padding:14px; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.5); }
-  .row { display:flex; gap:6px; margin-bottom:8px; }
-  .btn-s { flex:1; padding:7px 4px; font-size:12px; background:#2a2a2a; border:1px solid #444; color:#ccc; cursor:pointer; border-radius:4px; }
-  .btn-s.act { background:#2e8b78; color:#fff; border-color:#4fd1c5; font-weight:bold; }
-  .btn-i { background:#262b36; border-color:#4a5568; }
-  .btn-sp { background:#2d2438; border-color:#805ad5; color:#e9d8fd; }
+  body { background:#0f1115; color:#e2e8f0; font-family:"Microsoft JhengHei",sans-serif; margin:0; padding:16px; min-height:100vh; display:flex; flex-direction:column; align-items:center; }
+  .header-bar { width:100%; max-width:1240px; text-align:center; margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid #2d3748; }
+  h1 { font-style:italic; margin:0 0 5px; font-size:26px; color:#fff; letter-spacing:1px; }
+  .tip { font-size:12.5px; color:#94a3b8; }
+  .main-grid { width:100%; max-width:1240px; display:grid; grid-template-columns: 1fr 1.12fr; gap:28px; align-items:start; }
+  @media (max-width: 860px) { .main-grid { grid-template-columns: 1fr; gap:18px; } }
+  .col-box { background:#181b20; border:1px solid #2d3748; padding:18px; border-radius:12px; box-shadow:0 6px 24px rgba(0,0,0,0.45); }
+  .col-left { border-top:3px solid #38b2ac; }
+  .col-right { border-top:3px solid #ed8936; }
+  .row { display:flex; gap:8px; margin-bottom:10px; }
+  .btn-s { flex:1; padding:8px 5px; font-size:12px; background:#232730; border:1px solid #3f4756; color:#cbd5e0; cursor:pointer; border-radius:6px; }
+  .btn-s.act { background:#2c7a7b; color:#fff; border-color:#4fd1c5; font-weight:bold; }
+  .btn-i { background:#222834; border-color:#4a5568; }
+  .btn-sp { background:#2a2236; border-color:#805ad5; color:#e9d8fd; }
   .btn-sp.on { background:#553c9a; border-color:#d6bcfa; color:#fff; font-weight:bold; }
-  .btn-fg { background:#2b2636; border-color:#6b46c1; color:#e9d8fd; font-weight:bold; }
-  .panel { background:#242424; border:1px solid #3a3a3a; border-radius:6px; padding:10px 12px; margin-bottom:10px; font-size:13px; }
-  .p-title { font-size:13px; font-weight:bold; color:#4fd1c5; border-bottom:1px solid #383838; padding-bottom:5px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; }
-  .set-badge { background:#2d2238; border:1px solid #805ad5; color:#e9d8fd; padding:4px 8px; border-radius:4px; font-size:11.5px; margin-bottom:7px; display:flex; justify-content:space-between; }
-  .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:5px 12px; margin-bottom:8px; }
-  .eq-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
-  .eq-slot { background:#1b1b1b; border:1px solid #333; border-radius:5px; padding:7px 9px; line-height:1.45; cursor:pointer; transition:0.15s; }
-  .eq-slot:hover { border-color:#555; }
-  .eq-slot.sel { border:1.5px solid #4fd1c5; background:#1c2b29; }
+  .btn-fg { background:#282234; border-color:#6b46c1; color:#e9d8fd; font-weight:bold; }
+  .panel { background:#20242c; border:1px solid #323846; border-radius:8px; padding:12px 14px; margin-bottom:14px; font-size:13px; }
+  .p-title { font-size:13.5px; font-weight:bold; color:#4fd1c5; border-bottom:1px solid #323846; padding-bottom:6px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; }
+  .tab-bar { display:flex; gap:8px; margin-bottom:14px; background:#121418; padding:5px; border-radius:8px; border:1px solid #2d3748; }
+  .tab-btn { flex:1; padding:8px; border:none; border-radius:6px; background:transparent; color:#94a3b8; font-weight:bold; cursor:pointer; font-size:13px; }
+  .tab-btn.act { background:#2b6cb0; color:#fff; }
+  .set-badge { background:#292036; border:1px solid #805ad5; color:#e9d8fd; padding:5px 10px; border-radius:5px; font-size:12px; margin-bottom:9px; display:flex; justify-content:space-between; }
+  .reb-card { background:#292013; border:1px solid #d69e2e; border-radius:8px; padding:10px 12px; margin-bottom:14px; font-size:12px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .reb-btn { background:linear-gradient(135deg,#d69e2e,#dd6b20); color:#1a202c; border:none; border-radius:5px; padding:7px 11px; font-weight:bold; cursor:pointer; font-size:12px; white-space:nowrap; }
+  .reb-btn:disabled { background:#3a3a3a; color:#777; cursor:not-allowed; }
+  .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; margin-bottom:10px; }
+  .eq-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+  .eq-slot { background:#161920; border:1px solid #2e3440; border-radius:6px; padding:8px 10px; line-height:1.45; cursor:pointer; }
+  .eq-slot.sel { border:1.5px solid #4fd1c5; background:#182827; }
   .eq-slot.full { grid-column:span 2; }
-  .eq-lbl { font-size:11px; color:#888; display:flex; justify-content:space-between; }
+  .eq-lbl { font-size:11px; color:#94a3b8; display:flex; justify-content:space-between; }
   .eq-sub { font-size:11.5px; color:#a0aec0; margin-top:2px; }
-  .bag-btn { background:#2b6cb0; color:#fff; border:none; border-radius:4px; padding:4px 9px; font-size:12px; font-weight:bold; cursor:pointer; }
-  .bag-panel { background:#181c22; border:1px solid #4a5568; border-radius:6px; padding:9px; margin-top:8px; display:none; }
-  .bag-list { max-height:185px; overflow-y:auto; display:flex; flex-direction:column; gap:5px; margin-top:6px; }
-  .bag-item { background:#222730; border:1px solid #333; padding:6px 8px; border-radius:4px; display:flex; justify-content:space-between; align-items:center; font-size:12px; line-height:1.4; }
-  .b-act { padding:4px 7px; font-size:11px; border:none; border-radius:3px; cursor:pointer; font-weight:bold; margin-left:3px; white-space:nowrap; }
+  .bag-btn { background:#2b6cb0; color:#fff; border:none; border-radius:5px; padding:5px 10px; font-size:12px; font-weight:bold; cursor:pointer; }
+  .bag-panel { position:fixed; top:110px; left:50%; transform:translateX(-50%); width:92%; max-width:680px; background:#1c2029; border:2px solid #4fd1c5; border-radius:10px; padding:12px 14px; box-shadow:0 12px 32px rgba(0,0,0,0.85); display:none; flex-direction:column; z-index:90; }
+  .bag-drag { cursor:move; user-select:none; }
+  .bag-list { max-height:360px; overflow-y:auto; display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-top:8px; }
+  .bag-item { background:#13161d; border:1px solid #2d3748; padding:6px 8px; border-radius:5px; display:flex; flex-direction:column; justify-content:space-between; font-size:11.5px; line-height:1.35; }
+  @media (max-width: 600px) { .bag-list { grid-template-columns:repeat(2, 1fr); } }
+  .b-act { padding:4px 6px; font-size:11px; border:none; border-radius:4px; cursor:pointer; font-weight:bold; margin-left:3px; white-space:nowrap; }
   .b-cmp { background:#6b46c1; color:#fff; } .b-eq { background:#2e8b78; color:#fff; } .b-sl { background:#742a2a; color:#feb2b2; }
+  .tal-card, .ach-card { background:#161920; border:1px solid #2e3440; border-radius:6px; padding:10px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; font-size:12.5px; }
+  .ach-card.done { border-color:#d69e2e; background:#231f16; }
   .cmp-modal { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.75); display:none; justify-content:center; align-items:center; z-index:99; padding:12px; }
-  .cmp-box { background:#1e222b; border:1.5px solid #4fd1c5; border-radius:10px; width:100%; max-width:520px; padding:15px; box-shadow:0 8px 30px rgba(0,0,0,0.8); }
+  .cmp-box { background:#1e222b; border:1.5px solid #4fd1c5; border-radius:10px; width:100%; max-width:520px; padding:16px; }
   .cmp-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0; }
   .cmp-col { background:#14171d; border:1px solid #333; border-radius:6px; padding:9px; font-size:12px; line-height:1.55; }
   .cmp-diff { background:#171c24; border:1px solid #2d3748; border-radius:6px; padding:9px; font-size:12.5px; line-height:1.6; }
   .up-val { color:#68d391; font-weight:bold; } .dn-val { color:#fc8181; font-weight:bold; }
-  .map-card { background:#1c2530; border:1px solid #3182ce; display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border-radius:6px; margin-bottom:8px; }
-  .m-nav { background:#2b6cb0; color:#fff; border:none; border-radius:4px; padding:6px 10px; cursor:pointer; font-weight:bold; font-size:12px; }
+  .map-card { background:#19222e; border:1px solid #3182ce; display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border-radius:8px; margin-bottom:12px; }
+  .m-nav { background:#2b6cb0; color:#fff; border:none; border-radius:5px; padding:6px 12px; cursor:pointer; font-weight:bold; font-size:12px; }
   .m-nav:disabled { background:#3a3a3a; color:#777; cursor:not-allowed; }
-  .q-card { background:#1f2926; border:1px solid #2e8b78; display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border-radius:6px; margin-bottom:8px; font-size:12.5px; }
-  .b-card { background:#2d1a1a; border-color:#8b2e2e; }
-  .bar-bg { background:#111; height:14px; border-radius:7px; overflow:hidden; margin:4px 0 6px; border:1px solid #333; position:relative; }
-  .bar-fill { height:100%; transition:width 0.3s; }
+  .q-card { background:#1b2624; border:1px solid #2e8b78; display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border-radius:8px; margin-bottom:12px; font-size:12.5px; }
+  .b-card { background:#2d1a1a; border-color:#c53030; }
+  .bar-bg { background:#111; height:15px; border-radius:7px; overflow:hidden; margin:5px 0 7px; border:1px solid #333; position:relative; }
+  .bar-fill { height:100%; }
   .hp-f { background:#e53e3e; } .mp-f { background:#3182ce; } .sp-f { background:#d69e2e; } .mhp-f { background:#dd6b20; }
-  .bar-txt { position:absolute; top:0; left:0; width:100%; text-align:center; font-size:10.5px; color:#fff; text-shadow:1px 1px 1px #000; }
-  .log { background:#0d0d0d; height:140px; overflow-y:auto; padding:9px; border:1px solid #333; font-size:12.5px; color:#aaa; line-height:1.5; border-radius:5px; margin-bottom:6px; }
+  .bar-txt { position:absolute; top:0; left:0; width:100%; text-align:center; font-size:10.5px; color:#fff; }
+  .log { background:#0c0e12; height:145px; overflow-y:auto; padding:10px; border:1px solid #2d3748; font-size:12.5px; color:#a0aec0; line-height:1.55; border-radius:6px; margin-bottom:10px; }
   .hl { color:#4fd1c5; font-weight:bold; } .gd { color:#f6e05e; } .st { color:#f6ad55; font-weight:bold; }
   .ec { color:#d6bcfa; font-weight:bold; } .bf { color:#f687b3; font-weight:bold; } .tm { color:#fc8181; font-weight:bold; }
   .r0 { color:#cbd5e0; } .r1 { color:#68d391; } .r2 { color:#63b3ed; } .r3 { color:#b794f4; } .r4 { color:#f6ad55; font-weight:bold; }
-  .btn { width:100%; padding:9px; margin-top:6px; background:#2e8b78; color:#fff; border:none; border-radius:4px; font-size:13.5px; cursor:pointer; font-weight:bold; }
+  .btn { width:100%; padding:10px; margin-top:6px; background:#2e8b78; color:#fff; border:none; border-radius:6px; font-size:13.5px; cursor:pointer; font-weight:bold; }
   .btn:disabled,.q-btn:disabled { background:#3a3a3a; color:#777; cursor:not-allowed; }
-  .q-btn { padding:6px 12px; background:#d69e2e; color:#1a202c; border:none; border-radius:4px; font-weight:bold; cursor:pointer; font-size:12px; }
+  .q-btn { padding:6px 12px; background:#d69e2e; color:#1a202c; border:none; border-radius:5px; font-weight:bold; cursor:pointer; font-size:12px; }
   .sk { background:#3182ce; margin-top:0; } .bs { background:#c53030; margin-top:0; }
   .at-btn { background:#2d3748; border:1px solid #4fd1c5; color:#4fd1c5; margin-top:0; } .at-btn.on { background:#2e8b78; color:#fff; }
-  .rst { background:#4a1c1c; margin-top:10px; font-size:11.5px; font-weight:normal; }
+  .save-bar { display:flex; gap:8px; margin-top:12px; }
 </style>
 </head>
 <body>
 <div class="header-bar">
   <h1>Snored Art Online</h1>
-  <div class="tip">💡 背包內可點「比對」預覽數值增減 | 可設定「自動分解階級」過濾低階裝</div>
+  <div class="tip">💡 滿 Lv.50 且突破第 15 層可進行「輪迴轉生」獲得天賦點與永久全屬性倍率！</div>
 </div>
 
 <div id="cmp-modal" class="cmp-modal">
@@ -80,12 +91,39 @@
   </div>
 </div>
 
+<div id="bag-box" class="bag-panel">
+  <div class="p-title bag-drag" id="bag-hdr" style="margin-bottom:6px">
+    <span>📦 戰利品背包 (按住此列可拖曳移動)</span>
+    <div>
+      <button class="b-act b-sl" onclick="sellAllBag()">全部分解</button>
+      <button class="b-act" style="background:#4a5568;color:#fff" onclick="togBag()">✕ 關閉</button>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:4px;font-size:11px;background:#12151b;padding:5px 7px;border-radius:4px;border:1px solid #2d3748">
+    <span style="color:#a0aec0">♻️ 自動分解：</span>
+    <button id="ad--1" class="b-act" onclick="setAutoSell(-1)">關</button>
+    <button id="ad-0" class="b-act" onclick="setAutoSell(0)">普通</button>
+    <button id="ad-1" class="b-act" onclick="setAutoSell(1)">精良↓</button>
+    <button id="ad-2" class="b-act" onclick="setAutoSell(2)">稀有↓</button>
+    <button id="ad-3" class="b-act" onclick="setAutoSell(3)">史詩↓</button>
+  </div>
+  <div id="bag-list" class="bag-list"></div>
+</div>
+
 <div class="main-grid">
-  <div class="col-box">
+  <div class="col-box col-left">
     <div class="row">
       <button id="bs" class="btn-s act" onclick="setJ('s')">⚔️ 單手劍士<br><small>(攻防+15%)</small></button>
       <button id="bf" class="btn-s" onclick="setJ('f')">🗡️ 細劍使<br><small>(+30%暴擊)</small></button>
       <button id="bw" class="btn-s" onclick="setJ('w')">🪓 重裝戰士<br><small>(血防+25%)</small></button>
+    </div>
+
+    <div class="reb-card">
+      <div>
+        <div style="color:#f6e05e;font-weight:bold">🔮 輪迴轉生：第 <span id="rb-cnt">0</span> 世 (全屬性 ×<span id="rb-mult">1.0</span>)</div>
+        <div style="color:#cbd5e0;font-size:11.5px;margin-top:2px" id="rb-req">轉生條件：Lv.50 且 最高第 15 層</div>
+      </div>
+      <button id="rb-btn" class="reb-btn" onclick="doRebirth()" disabled>條件未達</button>
     </div>
 
     <div class="panel">
@@ -105,7 +143,7 @@
         <div>經驗加成：<span id="ex-st" class="hl">+0%</span></div>
       </div>
       <div class="bar-bg"><div id="php-b" class="bar-fill hp-f" style="width:100%"></div><div id="php-t" class="bar-txt">HP 100/100</div></div>
-      <div style="display:flex;gap:6px">
+      <div style="display:flex;gap:8px">
         <div style="flex:1" class="bar-bg"><div id="pmp-b" class="bar-fill mp-f" style="width:100%"></div><div id="pmp-t" class="bar-txt">MP 50/50</div></div>
         <div style="flex:1" class="bar-bg"><div id="psp-b" class="bar-fill sp-f" style="width:100%"></div><div id="psp-t" class="bar-txt">SP 100/100</div></div>
       </div>
@@ -116,7 +154,7 @@
         <span>🎒 裝備／飾品明細</span>
         <div>
           <button class="bag-btn" style="background:#2e8b78;margin-right:4px" onclick="autoBestEquip()">⚡ 一鍵最強</button>
-          <button class="bag-btn" onclick="togBag()">🎒 背包 (<span id="bag-cnt">0</span>/24)</button>
+          <button class="bag-btn" onclick="togBag()">🎒 背包 (<span id="bag-cnt">0</span>/48)</button>
         </div>
       </div>
       <div class="eq-grid">
@@ -146,76 +184,86 @@
           <div id="st-er" class="eq-sub"></div>
         </div>
       </div>
-      <div id="bag-box" class="bag-panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#cbd5e0;margin-bottom:5px">
-          <span>📦 戰利品背包 (點「比對」查看變化)</span>
-          <div>
-            <button class="b-act b-sl" onclick="sellAllBag()">全部分解</button>
-            <button class="b-act" style="background:#4a5568;color:#fff" onclick="togBag()">關閉</button>
-          </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:3px;font-size:11px;background:#13161b;padding:5px;border-radius:4px;border:1px solid #2d3748">
-          <span style="color:#a0aec0;margin-right:2px">♻️ 自動分解：</span>
-          <button id="ad--1" class="b-act" onclick="setAutoSell(-1)">關</button>
-          <button id="ad-0" class="b-act" onclick="setAutoSell(0)">普通</button>
-          <button id="ad-1" class="b-act" onclick="setAutoSell(1)">精良↓</button>
-          <button id="ad-2" class="b-act" onclick="setAutoSell(2)">稀有↓</button>
-          <button id="ad-3" class="b-act" onclick="setAutoSell(3)">史詩↓</button>
-        </div>
-        <div id="bag-list" class="bag-list"></div>
-      </div>
+    </div>
+
+    <div class="save-bar">
+      <button class="btn-s btn-i" onclick="exportSave()">📋 複製存檔碼</button>
+      <button class="btn-s btn-i" onclick="importSave()">📥 匯入存檔碼</button>
+      <button class="btn-s" style="background:#4a1c1c;border-color:#742a2a;color:#feb2b2" onclick="rst()">🗑️ 重置進度</button>
     </div>
   </div>
-  <div class="col-box">
-    <div class="map-card">
-      <button id="m-prev" class="m-nav" onclick="chgMap(-1)">◀ 退層</button>
-      <div style="text-align:center">
-        <div style="color:#63b3ed;font-weight:bold">🗺️ <span id="map-nm">晨曦草原</span> (第 <span id="fl">1</span>/<span id="mfl">1</span> 層)</div>
-        <div style="font-size:11px;color:#cbd5e0">推薦等級：<span id="map-lv">Lv.1~6</span> | Boss進度：<span id="kl">0</span>/5</div>
+  <div class="col-box col-right">
+    <div class="tab-bar">
+      <button id="tb-bat" class="tab-btn act" onclick="setTab('bat')">⚔️ 戰鬥與鍛造</button>
+      <button id="tb-tal" class="tab-btn" onclick="setTab('tal')">🌟 轉生天賦 (<span id="tp-cnt">0</span>)</button>
+      <button id="tb-ach" class="tab-btn" onclick="setTab('ach')">🏆 成就圖鑑 (<span id="ac-cnt">0</span>/8)</button>
+    </div>
+
+    <div id="view-bat">
+      <div class="map-card">
+        <button id="m-prev" class="m-nav" onclick="chgMap(-1)">◀ 退層</button>
+        <div style="text-align:center">
+          <div style="color:#63b3ed;font-weight:bold">🗺️ <span id="map-nm">晨曦草原</span> (第 <span id="fl">1</span>/<span id="mfl">1</span> 層)</div>
+          <div style="font-size:11.5px;color:#cbd5e0;margin-top:2px">推薦等級：<span id="map-lv">Lv.1~6</span> | Boss進度：<span id="kl">0</span>/5</div>
+        </div>
+        <button id="m-next" class="m-nav" onclick="chgMap(1)">進層 ▶</button>
       </div>
-      <button id="m-next" class="m-nav" onclick="chgMap(1)">進層 ▶</button>
-    </div>
 
-    <div class="q-card">
-      <div>
-        <div style="color:#f6e05e;font-weight:bold">📜 任務：<span id="qd"></span></div>
-        <div style="font-size:11.5px">進度：<span id="qp">0</span>/<span id="qg">10</span> (獎:<span id="qr">100</span>金幣+道具)</div>
+      <div class="q-card">
+        <div>
+          <div style="color:#f6e05e;font-weight:bold">📜 任務：<span id="qd"></span></div>
+          <div style="font-size:11.5px;margin-top:2px">進度：<span id="qp">0</span>/<span id="qg">10</span> (獎:<span id="qr">100</span>金幣+道具)</div>
+        </div>
+        <button id="qb" class="q-btn" onclick="claimQ()" disabled>進行中</button>
       </div>
-      <button id="qb" class="q-btn" onclick="claimQ()" disabled>進行中</button>
-    </div>
 
-    <div class="panel" id="mb">
-      <div style="display:flex;justify-content:space-between">
-        <span>👾 <span id="mn" class="hl"></span> <span id="sup-w" style="color:#fc8181;font-size:11px"></span> (攻:<span id="mat">6</span>)</span>
-        <span id="tm" class="tm" style="display:none">15s</span>
+      <div class="panel" id="mb">
+        <div style="display:flex;justify-content:space-between">
+          <span>👾 <span id="mn" class="hl"></span> <span id="sup-w" style="color:#fc8181;font-size:11px"></span> (攻:<span id="mat">6</span>)</span>
+          <span id="tm" class="tm" style="display:none">15s</span>
+        </div>
+        <div class="bar-bg"><div id="mhp-b" class="bar-fill mhp-f" style="width:100%"></div><div id="mhp-t" class="bar-txt">40 / 40</div></div>
       </div>
-      <div class="bar-bg"><div id="mhp-b" class="bar-fill mhp-f" style="width:100%"></div><div id="mhp-t" class="bar-txt">40 / 40</div></div>
+
+      <div class="log" id="log"></div>
+
+      <button id="skb" class="btn sk" onclick="useSk()">⚡ 施放劍技 (耗30MP)</button>
+      <div class="row" style="margin-top:8px">
+        <button id="bsb" class="btn bs" style="flex:2" onclick="goB()" disabled>解鎖 Boss</button>
+        <button id="atb" class="btn at-btn" style="flex:1" onclick="togAuto()">🔄 自動爬塔：關</button>
+      </div>
+
+      <div class="panel" style="margin-top:12px;margin-bottom:0;border-left:3px solid #805ad5">
+        <div class="p-title" style="color:#d6bcfa"><span>🔧 鍛造工坊與道具</span><span id="fg-target" style="font-size:12px">⚔️ 主手武器</span></div>
+        <div class="row">
+          <button class="btn-s btn-i" onclick="useI('atk')">🧪 力量藥水(<span id="ia">1</span>)<br><small>30秒攻×2(<span id="pa">100</span>幣)</small></button>
+          <button class="btn-s btn-i" onclick="useI('luck')">📜 幸運卷軸(<span id="il">1</span>)<br><small>60秒掉寶(<span id="pl">150</span>幣)</small></button>
+        </div>
+        <div class="row">
+          <button id="b-flk" class="btn-s btn-sp" onclick="buyF('flk')">🍀 鍛造幸運符(<span id="ifk">0</span>)<br><small>機率+20% (5000幣)</small></button>
+          <button id="b-saf" class="btn-s btn-sp" onclick="buyF('saf')">🛡️ 7~9保底卷(<span id="isf">0</span>)<br><small>7~9必過 (10000幣)</small></button>
+        </div>
+        <div class="row" style="margin-bottom:0">
+          <button class="btn-s btn-fg" onclick="upEq()">🔨 強化(<span id="ur">100</span>%)<br><small><span id="uw">安全</span>|<span id="cu">50</span>幣</small></button>
+          <button class="btn-s btn-fg" onclick="refEq()">🔥 精煉(<span id="rr">90</span>%)<br><small>全屬性+25%|<span id="cr">200</span>幣</small></button>
+          <button class="btn-s btn-fg" onclick="encEq()">🔮 附魔(洗符文)<br><small>花費 <span id="ce">300</span> 幣</small></button>
+        </div>
+      </div>
     </div>
 
-    <div class="log" id="log"></div>
-
-    <button id="skb" class="btn sk" onclick="useSk()">⚡ 施放劍技 (耗30MP)</button>
-    <div class="row" style="margin-top:6px">
-      <button id="bsb" class="btn bs" style="flex:2" onclick="goB()" disabled>解鎖 Boss</button>
-      <button id="atb" class="btn at-btn" style="flex:1" onclick="togAuto()">🔄 自動爬塔：關</button>
+    <div id="view-tal" style="display:none">
+      <div class="panel" style="margin-bottom:0">
+        <div class="p-title"><span>🌟 輪迴天賦樹 (每次轉生 +1 天賦點)</span><span style="color:#f6e05e">可用點數：<b id="tp-val">0</b></span></div>
+        <div id="tal-list"></div>
+      </div>
     </div>
 
-    <div class="row" style="margin-top:6px">
-      <button class="btn-s btn-i" onclick="useI('atk')">🧪 力量藥水(<span id="ia">1</span>)<br><small>30秒攻×2(買:<span id="pa">100</span>)</small></button>
-      <button class="btn-s btn-i" onclick="useI('luck')">📜 幸運卷軸(<span id="il">1</span>)<br><small>60秒高掉寶(買:<span id="pl">150</span>)</small></button>
+    <div id="view-ach" style="display:none">
+      <div class="panel" style="margin-bottom:0">
+        <div class="p-title"><span>🏆 永久里程碑成就 (達成自動永久生效)</span><span style="color:#68d391">全屬性加成 +<b id="ach-b">0</b>%</span></div>
+        <div id="ach-list"></div>
+      </div>
     </div>
-    <div class="row">
-      <button id="b-flk" class="btn-s btn-sp" onclick="buyF('flk')">🍀 鍛造幸運符(<span id="ifk">0</span>)<br><small>鍛造機率+20% (5000幣)</small></button>
-      <button id="b-saf" class="btn-s btn-sp" onclick="buyF('saf')">🛡️ 7~9保底卷(<span id="isf">0</span>)<br><small>7~9強化必過 (10000幣)</small></button>
-    </div>
-
-    <div style="font-size:11.5px;color:#d6bcfa;margin-bottom:4px;font-weight:bold">🔧 當前鍛造目標：<span id="fg-target">⚔️ 主手武器</span></div>
-    <div class="row" style="margin-top:2px">
-      <button class="btn-s btn-fg" onclick="upEq()">🔨 強化(<span id="ur">100</span>%)<br><small><span id="uw">安全</span>|<span id="cu">50</span>幣</small></button>
-      <button class="btn-s btn-fg" onclick="refEq()">🔥 精煉(<span id="rr">90</span>%)<br><small>全屬性+25%|<span id="cr">200</span>幣</small></button>
-      <button class="btn-s btn-fg" onclick="encEq()">🔮 附魔(洗符文)<br><small>花費 <span id="ce">300</span> 幣</small></button>
-    </div>
-    <button class="btn rst" onclick="rst()">重置存檔</button>
   </div>
 </div>
 <script>
@@ -231,6 +279,23 @@ const EC_WP = [{id:"bleed",n:"【嗜血符文】2%真傷"},{id:"crit",n:"【鷹�
 const EC_EQ = [{id:"iron",n:"【堅壁符文】防禦+25%"},{id:"vital",n:"【生機符文】血量+25%"},{id:"mana",n:"【靈泉符文】+3MP/秒"},{id:"gold",n:"【聚財符文】金幣+25%"},{id:"hunt",n:"【尋寶符文】掉寶+10%"}];
 const QT = [{t:"kill",d:"討伐 {g} 隻魔物",b:10,s:5},{t:"skill",d:"施放 {g} 次劍技",b:2,s:1},{t:"up",d:"強化裝備 {g} 次",b:2,s:1}];
 
+const TALS = [
+  { id:"cdmg", n:"💥 狂暴血脈", d:"暴擊傷害倍率額外 +25% / 級", max:10 },
+  { id:"gold", n:"💰 貪婪之心", d:"所有金幣獲取額外 +25% / 級", max:10 },
+  { id:"forg", n:"🔨 鍛造大師", d:"裝備強化成功率永久 +3% / 級", max:8 },
+  { id:"idle", n:"⏳ 離線宗師", d:"離線掛機經驗與金幣 +35% / 級", max:10 }
+];
+const ACHS = [
+  { id:"k100", n:"初出茅廬", d:"累計擊殺 100 隻魔物", chk:s=>s.kills>=100 },
+  { id:"k1000", n:"百戰老兵", d:"累計擊殺 1,000 隻魔物", chk:s=>s.kills>=1000 },
+  { id:"fl10", n:"深窟探險者", d:"最高突破第 10 層", chk:s=>s.bestFl>=10 },
+  { id:"fl25", n:"星界征服者", d:"最高突破第 25 層", chk:s=>s.bestFl>=25 },
+  { id:"up7", n:"神匠學徒", d:"任一裝備強化達 +7", chk:s=>s.maxUp>=7 },
+  { id:"up12", n:"傳奇鐵匠", d:"任一裝備強化達 +12", chk:s=>s.maxUp>=12 },
+  { id:"leg1", n:"歐皇降臨", d:"獲得過 1 件【傳說】裝備", chk:s=>s.gotLeg>=1 },
+  { id:"rb1", n:"輪迴覺醒", d:"完成第 1 次輪迴轉生", chk:s=>s.reb>=1 }
+];
+
 const DEF_EQ = {
   wp:{n:"新手短劍",r:0,atk:6,crit:2,up:0,ref:0,ench:null},
   ar:{n:"亞麻布衫",r:0,def:4,hp:25,mp:5,up:0,ref:0,ench:null},
@@ -240,13 +305,20 @@ const DEF_EQ = {
 };
 
 let p = {
-  job:"s", auto:false, sel:"wp", bagOpen:false, autoSell:-1, lv:1, ex:0, mx:100, atk:12, def:5, hp:100, mhp:100, mp:50, mmp:50, sp:100, msp:100,
+  job:"s", auto:false, sel:"wp", bagOpen:false, autoSell:-1, reb:0, tp:0,
+  tal:{cdmg:0,gold:0,forg:0,idle:0}, st:{kills:0,bestFl:1,maxUp:0,gotLeg:0},
+  lv:1, ex:0, mx:100, atk:12, def:5, hp:100, mhp:100, mp:50, mmp:50, sp:100, msp:100,
   rest:0, gd:0, fl:1, maxFl:1, kl:0, cnt:0, cd:0, t:Date.now(),
   eq: JSON.parse(JSON.stringify(DEF_EQ)), bag:[],
   it:{atk:1,luck:1,flk:0,saf:0}, bf:{atk:0,luck:0,flkOn:false,safOn:false}, q:{i:0,lv:1,p:0,g:10}
 };
 let m = { n:"", lv:1, hp:40, mhp:40, atk:6, boss:false, tl:15 };
-
+let cachePanel = null, bagDirty = true, tickCnt = 0, curTab = "bat";
+function getAchCount() {
+  let info = { kills: p.st.kills, bestFl: Math.max(p.st.bestFl, p.maxFl), maxUp: Math.max(p.st.maxUp, ...Object.values(p.eq).map(x=>x.up)), gotLeg: p.st.gotLeg, reb: p.reb || 0 };
+  return ACHS.filter(a => a.chk(info)).length;
+}
+function getRebMult(rb = p.reb || 0) { return (1 + rb * 0.5) * (1 + getAchCount() * 0.05); }
 function getSetBonus(eqObj) {
   let arr = Object.values(eqObj);
   const tiers = [
@@ -270,51 +342,77 @@ function getForgeMult(it) {
 function calcItemStats(it) {
   let fm = getForgeMult(it), u = it.up || 0, over = u > 4 ? (u - 4) * 5 : 0;
   return {
-    atk: it.atk ? Math.floor(it.atk * fm + over) : 0,
-    def: it.def ? Math.floor(it.def * fm + Math.floor(over * 0.6)) : 0,
-    hp:  it.hp  ? Math.floor(it.hp * fm + over * 4) : 0,
-    mp:  it.mp  ? Math.floor(it.mp * fm + over * 2) : 0,
+    atk: it.atk ? Math.floor(it.atk * fm + over) : 0, def: it.def ? Math.floor(it.def * fm + Math.floor(over * 0.6)) : 0,
+    hp:  it.hp  ? Math.floor(it.hp * fm + over * 4) : 0,  mp:  it.mp  ? Math.floor(it.mp * fm + over * 2) : 0,
     sp:  it.sp  ? Math.floor(it.sp * (1 + u * 0.05 + (it.ref || 0) * 0.1)) : 0,
     crit:it.crit? Math.min(50, Math.floor(it.crit * (1 + u * 0.08 + (it.ref || 0) * 0.15))) : 0,
-    sk:  it.sk  ? Math.floor(it.sk * fm) : 0,
-    gd:  it.gd  ? Math.floor(it.gd * fm) : 0,
-    exp: it.exp ? Math.floor(it.exp * fm) : 0
+    sk:  it.sk  ? Math.floor(it.sk * fm) : 0, gd: it.gd ? Math.floor(it.gd * fm) : 0, exp: it.exp ? Math.floor(it.exp * fm) : 0
   };
 }
 function fmtStatsText(st) {
   let arr = [];
-  if (st.atk) arr.push("攻擊+" + st.atk); if (st.def) arr.push("防禦+" + st.def);
-  if (st.hp)  arr.push("血+" + st.hp);   if (st.mp)  arr.push("魔力+" + st.mp);
-  if (st.sp)  arr.push("體力+" + st.sp); if (st.crit)arr.push("暴擊+" + st.crit + "%");
-  if (st.sk)  arr.push("劍技+" + st.sk + "%"); if (st.gd) arr.push("金幣+" + st.gd + "%");
-  if (st.exp) arr.push("經驗+" + st.exp + "%");
+  if (st.atk) arr.push("攻擊+" + st.atk); if (st.def) arr.push("防禦+" + st.def); if (st.hp) arr.push("血+" + st.hp);
+  if (st.mp)  arr.push("魔力+" + st.mp); if (st.sp)  arr.push("體力+" + st.sp); if (st.crit)arr.push("暴擊+" + st.crit + "%");
+  if (st.sk)  arr.push("劍技+" + st.sk + "%"); if (st.gd) arr.push("金幣+" + st.gd + "%"); if (st.exp) arr.push("經驗+" + st.exp + "%");
   return arr.join(" | ");
 }
 function getAllEqSum(eqObj = p.eq) {
   let sum = { atk:0, def:0, hp:0, mp:0, sp:0, crit:0, sk:0, gd:0, exp:0 };
-  Object.values(eqObj).forEach(it => {
-    let s = calcItemStats(it);
-    Object.keys(sum).forEach(k => sum[k] += s[k]);
-  });
+  Object.values(eqObj).forEach(it => { let s = calcItemStats(it); Object.keys(sum).forEach(k => sum[k] += s[k]); });
   let sb = getSetBonus(eqObj);
   if (sb.mult > 1) ["atk","def","hp","mp","sk","gd","exp"].forEach(k => sum[k] = Math.floor(sum[k] * sb.mult));
   return sum;
 }
 function hasEnch(id) { return Object.values(p.eq).some(x => x.ench === id); }
 function simTotalPanel(eqObj) {
-  let sum = getAllEqSum(eqObj), sb = getSetBonus(eqObj);
+  let sum = getAllEqSum(eqObj), sb = getSetBonus(eqObj), rm = getRebMult();
   let jm = p.job === "w" ? 1.25 : p.job === "s" ? 1.15 : 1;
-  let mhp = Math.floor((80 + p.lv * 28 + sum.hp) * jm);
+  let mhp = Math.floor((80 + p.lv * 28 + sum.hp) * jm * rm);
   if (Object.values(eqObj).some(x => x.ench === "vital")) mhp = Math.floor(mhp * 1.25);
-  let mmp = 40 + p.lv * 10 + sum.mp;
-  let def = p.def + sum.def;
+  let mmp = Math.floor((40 + p.lv * 10 + sum.mp) * rm);
+  let def = Math.floor((p.def + sum.def) * rm);
   def = p.job === "w" ? Math.floor(def * 1.25) : p.job === "s" ? Math.floor(def * 1.15) : def;
   if (Object.values(eqObj).some(x => x.ench === "iron")) def = Math.floor(def * 1.25);
-  let atk = p.atk + sum.atk;
+  let atk = Math.floor((p.atk + sum.atk) * rm);
   if (p.job === "s") atk = Math.floor(atk * 1.15);
   if (eqObj.wp.ench === "pierce") atk = Math.floor(atk * 1.25);
   let crit = Math.min(100, (p.job === "f" ? 30 : 0) + sum.crit + (eqObj.wp.ench === "crit" ? 15 : 0));
-  return { atk, def, mhp, mmp, crit, sk: sum.sk, gd: sum.gd, exp: sum.exp, sb };
+  return { atk, def, mhp, mmp, sp: sum.sp, crit, sk: sum.sk, gd: sum.gd, exp: sum.exp, sb };
+}
+function upTal(id) {
+  let t = TALS.find(x => x.id === id);
+  if (!t || (p.tp || 0) <= 0 || (p.tal[id] || 0) >= t.max) return;
+  p.tp--; p.tal[id] = (p.tal[id] || 0) + 1; recalc();
+  log("🌟 天賦升級！【" + t.n + "】提升至 Lv." + p.tal[id], "#f6e05e"); sv(); ui();
+}
+function doRebirth() {
+  let rb = p.reb || 0, reqLv = 50 + rb * 20, reqFl = 15 + rb * 5;
+  if (p.lv < reqLv || p.maxFl < reqFl) return log("🔮 尚未達成轉生條件（需 Lv." + reqLv + " 且最高第 " + reqFl + " 層）！");
+  if (!confirm("【輪迴轉生確認】\n確定轉生至第 " + (rb + 1) + " 世嗎？\n\n✅ 獲得 1 點【輪迴天賦點】\n✅ 永久全屬性倍率提升\n✅ 保留所有裝備、鍛造、金幣與天賦！")) return;
+  p.reb = rb + 1; p.tp = (p.tp || 0) + 1; p.lv = 1; p.ex = 0; p.mx = 100; p.atk = 12; p.def = 5;
+  p.fl = 1; p.maxFl = 1; p.kl = 0; p.auto = false;
+  recalc(); p.hp = p.mhp; p.mp = p.mmp; p.sp = p.msp; spw(false);
+  log("🌟 輪迴轉生成功！進入第 " + p.reb + " 世，獲得 1 點輪迴天賦點！", "#f6e05e"); sv(); ui();
+}
+function exportSave() {
+  try { let code = btoa(encodeURIComponent(JSON.stringify(p))); prompt("請全選並複製下方專屬存檔碼：", code); } catch (e) { alert("匯出失敗"); }
+}
+function importSave() {
+  let code = prompt("請貼上之前複製的存檔碼："); if (!code) return;
+  try {
+    let obj = JSON.parse(decodeURIComponent(atob(code.trim())));
+    if (!obj || !obj.eq) throw new Error();
+    p = Object.assign(p, obj); bagDirty = true; recalc(); spw(false); sv(); ui();
+    log("📥 存檔碼匯入成功！進度已完全恢復！", "#4fd1c5");
+  } catch (e) { alert("存檔碼格式錯誤，請確認是否複製完整！"); }
+}
+function setTab(t) {
+  curTab = t;
+  ["bat", "tal", "ach"].forEach(k => {
+    document.getElementById("tb-" + k).className = "tab-btn" + (t === k ? " act" : "");
+    document.getElementById("view-" + k).style.display = (t === k) ? "block" : "none";
+  });
+  ui();
 }
 function openCmp(idx) {
   let bi = p.bag[idx]; if (!bi) return;
@@ -328,9 +426,7 @@ function openCmp(idx) {
     let cls = d > 0 ? "up-val" : "dn-val", arrow = d > 0 ? `▲ +${d}${unit}` : `▼ ${d}${unit}`;
     return `<div>${lbl}：${v1}${unit} → <b>${v2}${unit}</b> <span class="${cls}">(${arrow})</span></div>`;
   };
-  let setHtml = nowP.sb.nm === nxtP.sb.nm
-    ? `<div>套裝共鳴：<span style="color:#d6bcfa">${nxtP.sb.nm}</span> (全屬性+${nxtP.sb.pct}%)</div>`
-    : `<div>套裝變化：${nowP.sb.nm} → <span class="up-val">${nxtP.sb.nm} (全屬性+${nxtP.sb.pct}%)</span></div>`;
+  let setHtml = nowP.sb.nm === nxtP.sb.nm ? `<div>套裝共鳴：<span style="color:#d6bcfa">${nxtP.sb.nm}</span> (全屬性+${nxtP.sb.pct}%)</div>` : `<div>套裝變化：${nowP.sb.nm} → <span class="up-val">${nxtP.sb.nm} (全屬性+${nxtP.sb.pct}%)</span></div>`;
   document.getElementById("cmp-content").innerHTML = `
     <div class="cmp-grid">
       <div class="cmp-col"><div style="color:#888;font-size:11px">【目前穿戴】</div><div class="${R[curIt.r].c}" style="font-weight:bold">[${R[curIt.r].n}] ${curIt.n} (+${curIt.up})</div><div style="color:#a0aec0">${fmtStatsText(calcItemStats(curIt))}</div></div>
@@ -338,15 +434,10 @@ function openCmp(idx) {
     </div>
     <div class="cmp-diff">
       <div style="color:#f6e05e;font-weight:bold;margin-bottom:4px">📊 換裝後總面板變化：</div>
-      ${setHtml}
-      ${diffStr("總攻擊力", nowP.atk, nxtP.atk)}
-      ${diffStr("總防禦力", nowP.def, nxtP.def)}
-      ${diffStr("最大生命", nowP.mhp, nxtP.mhp)}
-      ${diffStr("最大魔力", nowP.mmp, nxtP.mmp)}
-      ${diffStr("暴擊機率", nowP.crit, nxtP.crit, "%")}
-      ${diffStr("劍技增傷", nowP.sk, nxtP.sk, "%")}
-      ${diffStr("金幣加成", nowP.gd, nxtP.gd, "%")}
-      ${diffStr("經驗加成", nowP.exp, nxtP.exp, "%")}
+      ${setHtml}${diffStr("總攻擊力", nowP.atk, nxtP.atk)}${diffStr("總防禦力", nowP.def, nxtP.def)}
+      ${diffStr("最大生命", nowP.mhp, nxtP.mhp)}${diffStr("最大魔力", nowP.mmp, nxtP.mmp)}
+      ${diffStr("暴擊機率", nowP.crit, nxtP.crit, "%")}${diffStr("劍技增傷", nowP.sk, nxtP.sk, "%")}
+      ${diffStr("金幣加成", nowP.gd, nxtP.gd, "%")}${diffStr("經驗加成", nowP.exp, nxtP.exp, "%")}
     </div>
     <div class="row" style="margin-top:10px;margin-bottom:0">
       <button class="btn" style="margin-top:0" onclick="equipBag(${idx});closeCmp()">✅ 確認換上此裝備</button>
@@ -359,12 +450,12 @@ function getMapInfo(f) { if (f <= 3) return { nm:"晨曦草原", rng:"Lv.1~6" };
 function chgMap(dir) { let nf = p.fl + dir; if (nf < 1 || nf > p.maxFl) return; p.fl = nf; p.kl = 0; spw(false); log("🗺️ 傳送至【" + getMapInfo(p.fl).nm + "】第 " + p.fl + " 層！", "#63b3ed"); sv(); ui(); }
 function togAuto() { p.auto = !p.auto; log(p.auto ? "🔄 已開啟【自動爬塔】！" : "⏸️ 已關閉自動爬塔。", "#4fd1c5"); sv(); ui(); }
 function selSlot(s) { p.sel = s; ui(); }
-function togBag() { p.bagOpen = !p.bagOpen; ui(); }
-function recalc() { let np = simTotalPanel(p.eq), sum = getAllEqSum(); p.mhp = np.mhp; p.mmp = np.mmp; p.msp = 100 + sum.sp; if (p.hp > p.mhp) p.hp = p.mhp; if (p.mp > p.mmp) p.mp = p.mmp; if (p.sp > p.msp) p.sp = p.msp; }
-function getDef() { return simTotalPanel(p.eq).def; }
+function togBag() { p.bagOpen = !p.bagOpen; bagDirty = true; ui(); }
+function recalc() { cachePanel = simTotalPanel(p.eq); p.mhp = cachePanel.mhp; p.mmp = cachePanel.mmp; p.msp = 100 + cachePanel.sp; if (p.hp > p.mhp) p.hp = p.mhp; if (p.mp > p.mmp) p.mp = p.mmp; if (p.sp > p.msp) p.sp = p.msp; }
+function getDef() { if (!cachePanel) recalc(); return cachePanel.def; }
 function calcTakenDmg(rawAtk) { let def = getDef(), sup = (m.lv > p.lv + 3) ? 1.25 : 1; return Math.max(1, Math.round(rawAtk * sup * (100 / (100 + def)))); }
 function setJ(j) { p.job = j; recalc(); log("切換職業成功", "#4fd1c5"); sv(); ui(); }
-function getAtk() { let t = simTotalPanel(p.eq).atk; if (p.sp > 20) t = Math.floor(t * 1.15); if (p.bf.atk > 0) t *= 2; return t; }
+function getAtk() { if (!cachePanel) recalc(); let t = cachePanel.atk; if (p.sp > 20) t = Math.floor(t * 1.15); if (p.bf.atk > 0) t *= 2; return t; }
 function buyF(k) {
   if (k === 'flk') {
     if (p.bf.flkOn) return log("🍀 鍛造幸運符已在啟動中！");
@@ -379,14 +470,14 @@ function buyF(k) {
   }
   sv(); ui();
 }
-function getUR(u) { let nl = u + 1; if (nl <= 4) return 100; if (nl >= 7 && nl <= 9 && p.bf.safOn) return 100; let b = nl <= 7 ? 65 : nl <= 9 ? 40 : 20; return p.bf.flkOn ? Math.min(100, b + 20) : b; }
+function getUR(u) { let nl = u + 1; if (nl <= 4) return 100; if (nl >= 7 && nl <= 9 && p.bf.safOn) return 100; let tb = (p.tal.forg || 0) * 3; let b = (nl <= 7 ? 65 : nl <= 9 ? 40 : 20) + tb; return p.bf.flkOn ? Math.min(100, b + 20) : Math.min(100, b); }
 function upEq() {
   let it = p.eq[p.sel]; if (it.up >= 15) return log("🔨 該裝備已達 +15 巔峰！");
   let c = Math.floor(50 * Math.pow(1.3, it.up)); if (p.gd < c) return log("金幣不足(需" + c + ")");
   p.gd -= c; let nl = it.up + 1, rt = getUR(it.up);
   if (nl >= 7 && nl <= 9 && p.bf.safOn) { p.bf.safOn = false; log("🛡️ 消耗7~9保底卷，本次必過！", "#f6ad55"); }
   if (p.bf.flkOn && nl > 4) p.bf.flkOn = false;
-  if (Math.random() * 100 < rt) { it.up++; addQ("up", 1); recalc(); log("🔨 強化成功！【" + it.n + "】提升至 +" + it.up, "#68d391"); }
+  if (Math.random() * 100 < rt) { it.up++; if (it.up > p.st.maxUp) p.st.maxUp = it.up; addQ("up", 1); recalc(); log("🔨 強化成功！【" + it.n + "】提升至 +" + it.up, "#68d391"); }
   else if (Math.random() < 0.5) { log("💥 強化失敗，【" + it.n + " (+" + it.up + ")】碎裂損毀！", "#fc8181"); p.eq[p.sel] = JSON.parse(JSON.stringify(DEF_EQ[p.sel])); recalc(); }
   else log("💨 強化失敗，幸好裝備沒有碎裂！", "#f6ad55");
   sv(); ui();
@@ -413,10 +504,10 @@ function equipBag(idx) {
   let nextEq = Object.assign({}, bi, { up: old.up, ref: old.ref, ench: old.ench });
   let toBag = Object.assign({}, old, { slot: slot, up: 0, ref: 0, ench: null });
   delete nextEq.slot; p.eq[slot] = nextEq; p.bag[idx] = toBag;
-  recalc(); log("✨ 裝備了 [" + R[nextEq.r].n + "] " + nextEq.n + " (已繼承強化與符文)！", "#4fd1c5"); sv(); ui();
+  bagDirty = true; recalc(); log("✨ 裝備了 [" + R[nextEq.r].n + "] " + nextEq.n + " (已繼承強化與符文)！", "#4fd1c5"); sv(); ui();
 }
-function sellBag(idx) { let bi = p.bag[idx]; if (!bi) return; let g = (bi.r + 1) * 20 * (bi.fl || 1); p.gd += g; p.bag.splice(idx, 1); log("💰 分解 [" + R[bi.r].n + "] " + bi.n + " 獲得 " + g + " 金幣"); sv(); ui(); }
-function sellAllBag() { if (!p.bag.length) return; let tot = 0; p.bag.forEach(bi => tot += (bi.r + 1) * 20 * (bi.fl || 1)); p.gd += tot; p.bag = []; log("💰 一鍵分解全部背包戰利品，獲得 " + tot + " 金幣！", "#f6e05e"); sv(); ui(); }
+function sellBag(idx) { let bi = p.bag[idx]; if (!bi) return; let g = (bi.r + 1) * 20 * (bi.fl || 1); p.gd += g; p.bag.splice(idx, 1); bagDirty = true; log("💰 分解 [" + R[bi.r].n + "] " + bi.n + " 獲得 " + g + " 金幣"); sv(); ui(); }
+function sellAllBag() { if (!p.bag.length) return; let tot = 0; p.bag.forEach(bi => tot += (bi.r + 1) * 20 * (bi.fl || 1)); p.gd += tot; p.bag = []; bagDirty = true; log("💰 一鍵分解全部背包戰利品，獲得 " + tot + " 金幣！", "#f6e05e"); sv(); ui(); }
 function getItemScore(slot, it) {
   if (slot === "wp") return (it.atk || 0) * 10 + (it.crit || 0) * 5;
   if (slot === "ar") return (it.def || 0) * 10 + (it.hp || 0) + (it.mp || 0);
@@ -437,7 +528,7 @@ function autoBestEquip() {
       delete nextEq.slot; p.eq[slot] = nextEq; p.bag[bestIdx] = toBag; changed++;
     }
   });
-  if (changed > 0) { recalc(); log("⚡ 一鍵換裝完成！自動替換了 " + changed + " 件最強裝備！", "#4fd1c5"); sv(); ui(); }
+  if (changed > 0) { bagDirty = true; recalc(); log("⚡ 一鍵換裝完成！自動替換了 " + changed + " 件最強裝備！", "#4fd1c5"); sv(); ui(); }
   else log("✅ 你身上穿的已經是目前最強的裝備了！", "#a0aec0");
 }
 function addQ(t, v = 1) { if (QT[p.q.i].t === t) p.q.p += v; }
@@ -454,13 +545,10 @@ function drop() {
     else if (sl === "br") item = { slot:"br", n:BRN[Math.floor(Math.random()*BRN.length)], r:r, fl:p.fl, atk:Math.floor((2+p.fl*2)*mR), crit:Math.min(40, Math.floor((3+p.fl*1.2)*mR)), sp:Math.floor((10+p.fl*4)*mR) };
     else item = { slot:"er", n:ERN[Math.floor(Math.random()*ERN.length)], r:r, fl:p.fl, mp:Math.floor((8+p.fl*5)*mR), sk:Math.floor((8+p.fl*4)*mR), exp:Math.floor((5+p.fl*3)*mR) };
   }
-  if (p.autoSell !== undefined && r <= p.autoSell) {
-    let g = (r + 1) * 20 * p.fl; p.gd += g;
-    log("♻️ 自動分解 [" + R[r].n + "] " + item.n + " 獲得 " + g + " 金幣", "#888");
-    return;
-  }
-  if (p.bag.length >= 24) { let old = p.bag.shift(); p.gd += (old.r + 1) * 20 * (old.fl || 1); }
-  p.bag.push(item); log("🎒 掉落 [" + R[r].n + "] " + item.n + " (" + fmtStatsText(item) + ") 已入包！", r >= 3 ? "#f6ad55" : "#a0aec0");
+  if (r === 4) p.st.gotLeg = (p.st.gotLeg || 0) + 1;
+  if (p.autoSell !== undefined && r <= p.autoSell) { let g = (r + 1) * 20 * p.fl; p.gd += g; log("♻️ 自動分解 [" + R[r].n + "] " + item.n + " 獲得 " + g + " 金幣", "#888"); return; }
+  if (p.bag.length >= 48) { let old = p.bag.shift(); p.gd += (old.r + 1) * 20 * (old.fl || 1); }
+  p.bag.push(item); bagDirty = true; log("🎒 掉落 [" + R[r].n + "] " + item.n + " (" + fmtStatsText(item) + ") 已入包！", r >= 3 ? "#f6ad55" : "#a0aec0");
 }
 function setAutoSell(lv) {
   p.autoSell = lv;
@@ -469,7 +557,7 @@ function setAutoSell(lv) {
   if (lv >= 0 && p.bag.length) {
     let keep = [], tot = 0, cnt = 0;
     p.bag.forEach(bi => { if (bi.r <= lv) { tot += (bi.r + 1) * 20 * (bi.fl || 1); cnt++; } else keep.push(bi); });
-    if (cnt > 0) { p.bag = keep; p.gd += tot; log("💰 同步清理背包 " + cnt + " 件低階裝備，獲得 " + tot + " 金幣！", "#f6e05e"); }
+    if (cnt > 0) { p.bag = keep; p.gd += tot; bagDirty = true; log("💰 同步清理背包 " + cnt + " 件低階裝備，獲得 " + tot + " 金幣！", "#f6e05e"); }
   }
   sv(); ui();
 }
@@ -479,11 +567,11 @@ function spw(isB) {
   else { m.lv = f * 2 - 1; m.n = "Lv." + m.lv + " " + MN[(f - 1) % MN.length]; m.mhp = Math.floor(40 * Math.pow(1.33, f - 1)); m.hp = m.mhp; m.atk = Math.floor(6 * Math.pow(1.38, f - 1) + f * f * 0.6); }
 }
 function goB() { if (p.kl >= 5 && !m.boss) { spw(true); ui(); } }
-function getGoldMult() { let sum = getAllEqSum(); return 1 + (sum.gd / 100) + (p.eq.wp.ench === "greed" ? 0.3 : 0) + (hasEnch("gold") ? 0.25 : 0); }
+function getGoldMult() { if (!cachePanel) recalc(); return getRebMult() * (1 + (p.tal.gold || 0) * 0.25) * (1 + (cachePanel.gd / 100) + (p.eq.wp.ench === "greed" ? 0.3 : 0) + (hasEnch("gold") ? 0.25 : 0)); }
 function useSk() {
   if (p.cd > 0 || p.mp < 30 || p.rest > 0) return;
   p.mp -= 30; p.cd = p.eq.wp.ench === "haste" ? 9 : 12; addQ("skill", 1);
-  let sum = getAllEqSum(), d = Math.floor(getAtk() * (1 + sum.sk / 100));
+  if (!cachePanel) recalc(); let d = Math.floor(getAtk() * (1 + cachePanel.sk / 100));
   if (p.job === "s") { d = Math.floor(d * 6); log("⚡ 星爆氣流斬！造成 " + d + " 傷害", "#63b3ed"); }
   else if (p.job === "f") { d = Math.floor(d * 4.5); let bn = Math.floor(25 * p.fl * getGoldMult()); p.gd += bn; log("⚡ 星屑淚痕！造成 " + d + " 傷害並奪 " + bn + " 幣", "#68d391"); }
   else { d = Math.floor(d * 5); if (m.boss) m.tl += 4; log("⚡ 地裂重擊！造成 " + d + " 傷害", "#f6ad55"); }
@@ -492,22 +580,33 @@ function useSk() {
 function hit(d) {
   m.hp -= d;
   if (m.hp <= 0) {
-    addQ("kill", 1); let sum = getAllEqSum(), em = 1 + (sum.exp / 100), gm = getGoldMult();
-    if (m.boss) { p.ex += Math.floor(90 * p.fl * em); p.gd += Math.floor(120 * p.fl * gm); p.fl++; if (p.fl > p.maxFl) p.maxFl = p.fl; p.kl = 0; p.hp = p.mhp; log("🏆 擊殺 Boss！攀升至第 " + p.fl + " 層並回滿血！", "#f6e05e"); }
+    p.st.kills = (p.st.kills || 0) + 1; addQ("kill", 1); if (!cachePanel) recalc();
+    let em = getRebMult() * (1 + (cachePanel.exp / 100)), gm = getGoldMult();
+    if (m.boss) { p.ex += Math.floor(90 * p.fl * em); p.gd += Math.floor(120 * p.fl * gm); p.fl++; if (p.fl > p.maxFl) { p.maxFl = p.fl; p.st.bestFl = Math.max(p.st.bestFl || 1, p.fl); } p.kl = 0; p.hp = p.mhp; log("🏆 擊殺 Boss！攀升至第 " + p.fl + " 層並回滿血！", "#f6e05e"); }
     else { let me = Math.floor(16 * p.fl * em), mg = Math.floor(14 * p.fl * gm); p.ex += me; p.gd += mg; p.kl++; log("擊敗 " + m.n + " (+" + me + "經, +" + mg + "幣)"); }
     drop(); lvUp(); if (p.auto && p.kl >= 5) spw(true); else spw(false);
   }
 }
 function lvUp() { while (p.ex >= p.mx) { p.ex -= p.mx; p.lv++; p.atk += 5; p.def += 3; recalc(); p.hp = p.mhp; p.mp = p.mmp; p.mx = Math.floor(p.mx * 1.32); log("★ 升級 Lv." + p.lv + "！全狀態恢復", "#4fd1c5"); } }
-function log(t, c) { let b = document.getElementById("log"), e = document.createElement("div"); e.textContent = t; if (c) e.style.color = c; b.appendChild(e); if (b.children.length > 40) b.removeChild(b.firstChild); b.scrollTop = b.scrollHeight; }
+function log(t, c) { let b = document.getElementById("log"), e = document.createElement("div"); e.textContent = t; if (c) e.style.color = c; b.appendChild(e); if (b.children.length > 35) b.removeChild(b.firstChild); b.scrollTop = b.scrollHeight; }
 function ui() {
+  if (!cachePanel) recalc();
+  let np = cachePanel, rb = p.reb || 0, reqLv = 50 + rb * 20, reqFl = 15 + rb * 5, acCnt = getAchCount();
+  document.getElementById("rb-cnt").textContent = rb; document.getElementById("rb-mult").textContent = getRebMult(rb).toFixed(2);
+  document.getElementById("rb-req").textContent = "轉生條件：Lv." + reqLv + " 且 最高第 " + reqFl + " 層 (含成就加成)";
+  let rbtn = document.getElementById("rb-btn");
+  if (p.lv >= reqLv && p.maxFl >= reqFl) { rbtn.disabled = false; rbtn.textContent = "🔥 立即轉生 (+1天賦)"; }
+  else { rbtn.disabled = true; rbtn.textContent = "條件未達"; }
+
+  document.getElementById("tp-cnt").textContent = p.tp || 0;
+  document.getElementById("ac-cnt").textContent = acCnt;
+
   ["s", "f", "w"].forEach(k => document.getElementById("b" + k).className = "btn-s" + (p.job === k ? " act" : ""));
   let mi = getMapInfo(p.fl); document.getElementById("map-nm").textContent = mi.nm; document.getElementById("map-lv").textContent = mi.rng;
   document.getElementById("fl").textContent = p.fl; document.getElementById("mfl").textContent = p.maxFl;
   document.getElementById("m-prev").disabled = p.fl <= 1 || m.boss; document.getElementById("m-next").disabled = p.fl >= p.maxFl || m.boss;
   document.getElementById("kl").textContent = Math.min(5, p.kl);
 
-  let np = simTotalPanel(p.eq);
   document.getElementById("set-nm").textContent = np.sb.nm;
   document.getElementById("set-ef").textContent = np.sb.pct > 0 ? "全裝備屬性 +" + np.sb.pct + "%" : "穿滿3件精良以上啟動";
   document.getElementById("lv").textContent = p.lv; document.getElementById("ex").textContent = p.ex; document.getElementById("mx").textContent = p.mx;
@@ -517,8 +616,7 @@ function ui() {
   document.getElementById("gd").textContent = p.gd;
   document.getElementById("cr-st").textContent = np.crit + "%"; document.getElementById("sk-st").textContent = "+" + np.sk + "%";
   document.getElementById("gd-st").textContent = "+" + Math.round((getGoldMult() - 1) * 100) + "%";
-  document.getElementById("ex-st").textContent = "+" + np.exp + "%";
-
+  document.getElementById("ex-st").textContent = "+" + Math.round((getRebMult() * (1 + np.exp / 100) - 1) * 100) + "%";
   document.getElementById("php-b").style.width = Math.max(0, p.hp / p.mhp * 100) + "%"; document.getElementById("php-t").textContent = "HP " + Math.max(0, p.hp) + "/" + p.mhp + (p.rest > 0 ? " (休養" + p.rest + "s)" : "");
   document.getElementById("pmp-b").style.width = (p.mp / p.mmp * 100) + "%"; document.getElementById("pmp-t").textContent = "MP " + p.mp + "/" + p.mmp;
   document.getElementById("psp-b").style.width = (p.sp / p.msp * 100) + "%"; document.getElementById("psp-t").textContent = "SP " + p.sp + "/" + p.msp + (p.sp > 20 ? " (+15%攻)" : " (喘息)");
@@ -537,40 +635,48 @@ function ui() {
   });
 
   document.getElementById("bag-cnt").textContent = p.bag.length;
-  let bp = document.getElementById("bag-box"); bp.style.display = p.bagOpen ? "block" : "none";
-  let asLv = p.autoSell !== undefined ? p.autoSell : -1;
-  [-1, 0, 1, 2, 3].forEach(v => {
-    let btn = document.getElementById("ad-" + v);
-    if (btn) { btn.style.background = (asLv === v) ? "#2e8b78" : "#2d3748"; btn.style.color = (asLv === v) ? "#fff" : "#cbd5e0"; }
-  });
-  if (p.bagOpen) {
+  let bp = document.getElementById("bag-box"); bp.style.display = p.bagOpen ? "flex" : "none";
+  if (p.bagOpen && bagDirty) {
+    bagDirty = false;
+    let asLv = p.autoSell !== undefined ? p.autoSell : -1;
+    [-1, 0, 1, 2, 3].forEach(v => { let btn = document.getElementById("ad-" + v); if (btn) { btn.style.background = (asLv === v) ? "#2e8b78" : "#2d3748"; btn.style.color = (asLv === v) ? "#fff" : "#cbd5e0"; } });
     let bl = document.getElementById("bag-list");
-    if (!p.bag.length) bl.innerHTML = "<div style='color:#777;text-align:center;padding:10px'>背包目前空空如也</div>";
-    else bl.innerHTML = p.bag.map((bi, i) => `<div class="bag-item"><div><span class="${R[bi.r].c}" style="font-weight:bold">[${R[bi.r].n}] ${bi.n}</span><div style="font-size:11px;color:#a0aec0">${fmtStatsText(bi)}</div></div><div><button class="b-act b-cmp" onclick="openCmp(${i})">比對</button><button class="b-act b-eq" onclick="equipBag(${i})">裝備</button><button class="b-act b-sl" onclick="sellBag(${i})">分解</button></div></div>`).join("");
+    if (!p.bag.length) bl.innerHTML = "<div style='grid-column:1/-1;color:#777;text-align:center;padding:20px'>背包目前空空如也</div>";
+    else bl.innerHTML = p.bag.map((bi, i) => `<div class="bag-item"><div><div class="${R[bi.r].c}" style="font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">[${R[bi.r].n}] ${bi.n}</div><div style="font-size:10.5px;color:#94a3b8;margin:2px 0 4px">${fmtStatsText(bi)}</div></div><div style="display:flex;gap:3px"><button class="b-act b-cmp" style="flex:1;margin:0" onclick="openCmp(${i})">比對</button><button class="b-act b-eq" style="flex:1;margin:0" onclick="equipBag(${i})">裝備</button><button class="b-act b-sl" style="flex:1;margin:0" onclick="sellBag(${i})">分解</button></div></div>`).join("");
+  }
+  if (curTab === "tal") {
+    document.getElementById("tp-val").textContent = p.tp || 0;
+    document.getElementById("tal-list").innerHTML = TALS.map(t => {
+      let lv = p.tal[t.id] || 0, dis = (p.tp || 0) <= 0 || lv >= t.max;
+      return `<div class="tal-card"><div><b style="color:#f6e05e">${t.n}</b> (Lv.${lv}/${t.max})<div style="color:#a0aec0;font-size:11.5px;margin-top:2px">${t.d}</div></div><button class="q-btn" onclick="upTal('${t.id}')" ${dis?"disabled":""}>${lv>=t.max?"已滿級":"升級 (1點)"}</button></div>`;
+    }).join("");
+  } else if (curTab === "ach") {
+    document.getElementById("ach-b").textContent = acCnt * 5;
+    let info = { kills: p.st.kills, bestFl: Math.max(p.st.bestFl, p.maxFl), maxUp: Math.max(p.st.maxUp, ...Object.values(p.eq).map(x=>x.up)), gotLeg: p.st.gotLeg, reb: p.reb || 0 };
+    document.getElementById("ach-list").innerHTML = ACHS.map(a => {
+      let ok = a.chk(info);
+      return `<div class="ach-card ${ok?"done":""}"><div><b>${ok?"✅":"🔒"} ${a.n}</b><div style="color:#a0aec0;font-size:11.5px;margin-top:2px">${a.d}</div></div><span style="color:${ok?"#68d391":"#718096"};font-weight:bold">${ok?"全屬性+5%":"未達成"}</span></div>`;
+    }).join("");
   }
 
   document.getElementById("ia").textContent = p.it.atk; document.getElementById("il").textContent = p.it.luck;
   document.getElementById("pa").textContent = 100 * p.fl; document.getElementById("pl").textContent = 150 * p.fl;
   document.getElementById("ifk").textContent = p.it.flk; document.getElementById("b-flk").className = "btn-s btn-sp" + (p.bf.flkOn ? " on" : "");
   document.getElementById("isf").textContent = p.it.saf; document.getElementById("b-saf").className = "btn-s btn-sp" + (p.bf.safOn ? " on" : "");
-
   let qt = QT[p.q.i]; document.getElementById("qd").textContent = qt.d.replace("{g}", p.q.g);
   document.getElementById("qp").textContent = Math.min(p.q.p, p.q.g); document.getElementById("qg").textContent = p.q.g;
   document.getElementById("qr").textContent = 100 * p.q.lv * p.fl;
   let qb = document.getElementById("qb"); qb.disabled = p.q.p < p.q.g; qb.textContent = p.q.p >= p.q.g ? "領取獎勵" : "進行中";
-
   document.getElementById("mn").textContent = m.n; document.getElementById("sup-w").textContent = (m.lv > p.lv + 3) ? "[⚠️等級壓制]" : "";
   document.getElementById("mat").textContent = m.atk; document.getElementById("mhp-b").style.width = Math.max(0, m.hp / m.mhp * 100) + "%";
   document.getElementById("mhp-t").textContent = "HP " + Math.max(0, m.hp) + " / " + m.mhp;
   if (m.boss) document.getElementById("tm").textContent = m.tl + "s";
-
   const sn = { s:"星爆氣流斬", f:"星屑淚痕", w:"地裂重擊" };
   let sb = document.getElementById("skb"); sb.disabled = p.cd > 0 || p.mp < 30 || p.rest > 0;
   sb.textContent = p.cd > 0 ? "⏳ 冷卻 (" + p.cd + "s)" : p.mp < 30 ? "💙 魔力不足 (需30MP)" : "⚡ 劍技：" + sn[p.job] + " (耗30MP)";
   let bb = document.getElementById("bsb"); bb.disabled = m.boss || p.kl < 5 || p.rest > 0;
   bb.textContent = m.boss ? "Boss 戰中" : p.kl >= 5 ? "🔥 挑戰第 " + p.fl + " 層 Boss" : "再打 " + (5 - p.kl) + " 隻解鎖 Boss";
   let ab = document.getElementById("atb"); ab.className = "btn at-btn" + (p.auto ? " on" : ""); ab.textContent = p.auto ? "🔄 自動爬塔：開" : "🔄 自動爬塔：關";
-
   const sNames = { wp:"⚔️ 主手武器", ar:"🛡️ 身體防具", nk:"📿 頸部項鍊", br:"💫 手腕手環", er:"✨ 耳部耳環" };
   let cur = p.eq[p.sel]; document.getElementById("fg-target").textContent = sNames[p.sel] + " (" + cur.n + ")";
   let ur = getUR(cur.up); document.getElementById("ur").textContent = cur.up >= 15 ? "MAX" : ur;
@@ -580,26 +686,35 @@ function ui() {
   document.getElementById("cr").textContent = cur.ref >= 10 ? "-" : Math.floor(200 * Math.pow(1.6, cur.ref));
   document.getElementById("ce").textContent = 300 * p.fl;
 }
-function sv() { p.t = Date.now(); localStorage.setItem("sao_v25", JSON.stringify(p)); }
-function rst() { if (confirm("確定重置所有進度？")) { localStorage.removeItem("sao_v25"); location.reload(); } }
+(function(){
+  let box = document.getElementById("bag-box"), hdr = document.getElementById("bag-hdr"), dx = 0, dy = 0, drag = false;
+  hdr.onmousedown = e => { if(e.target.tagName==="BUTTON") return; drag = true; box.style.transform = "none"; dx = e.clientX - box.offsetLeft; dy = e.clientY - box.offsetTop; };
+  document.onmousemove = e => { if(!drag) return; box.style.left = (e.clientX - dx) + "px"; box.style.top = (e.clientY - dy) + "px"; };
+  document.onmouseup = () => drag = false;
+})();
+function sv() { p.t = Date.now(); localStorage.setItem("sao_v28", JSON.stringify(p)); }
+function rst() { if (confirm("確定重置所有進度？")) { localStorage.removeItem("sao_v28"); location.reload(); } }
 function init() {
-  try { const s = localStorage.getItem("sao_v25"); if (s) p = Object.assign(p, JSON.parse(s)); } catch (e) {}
-  if (!p.maxFl) p.maxFl = p.fl;
+  try { const s = localStorage.getItem("sao_v28"); if (s) p = Object.assign(p, JSON.parse(s)); } catch (e) {}
+  if (!p.maxFl) p.maxFl = p.fl; if (!p.tal) p.tal = {cdmg:0,gold:0,forg:0,idle:0}; if (!p.st) p.st = {kills:0,bestFl:p.maxFl,maxUp:0,gotLeg:0};
+  recalc();
   const sec = Math.floor((Date.now() - p.t) / 1000);
-  if (sec > 5) { let sum = getAllEqSum(), em = 1 + (sum.exp / 100), gm = getGoldMult(), oe = Math.floor(sec * p.fl * 3 * em), og = Math.floor(sec * p.fl * 3 * gm); p.ex += oe; p.gd += og; log("【離線掛機】離開 " + sec + " 秒，獲得 " + oe + " 經驗與 " + og + " 金幣！", "#4fd1c5"); lvUp(); }
-  recalc(); p.hp = p.mhp; p.mp = p.mmp; p.sp = p.msp; spw(false); ui(); log("系統連線成功！開始自動戰鬥...", "#4fd1c5");
+  if (sec > 5) { let idlM = 1 + (p.tal.idle || 0) * 0.35, em = getRebMult() * (1 + (cachePanel.exp / 100)) * idlM, gm = getGoldMult() * idlM, oe = Math.floor(sec * p.fl * 3 * em), og = Math.floor(sec * p.fl * 3 * gm); p.ex += oe; p.gd += og; log("【離線掛機】離開 " + sec + " 秒，獲得 " + oe + " 經驗與 " + og + " 金幣！", "#4fd1c5"); lvUp(); }
+  p.hp = p.mhp; p.mp = p.mmp; p.sp = p.msp; spw(false); ui(); log("系統連線成功！開始自動戰鬥...", "#4fd1c5");
   setInterval(() => {
+    tickCnt++;
     if (p.rest > 0) { p.rest--; p.hp = Math.min(p.mhp, p.hp + Math.ceil(p.mhp * 0.2)); p.mp = Math.min(p.mmp, p.mp + 10); p.sp = Math.min(p.msp, p.sp + 20); if (p.rest === 0) log("💚 休養完畢，重新投入戰鬥！", "#68d391"); ui(); return; }
     if (p.cd > 0) p.cd--; if (p.bf.atk > 0) p.bf.atk--; if (p.bf.luck > 0) p.bf.luck--;
     p.mp = Math.min(p.mmp, p.mp + 3 + (hasEnch("mana") ? 3 : 0)); p.hp = Math.min(p.mhp, p.hp + Math.ceil(p.mhp * 0.03)); p.sp = p.sp >= 2 ? p.sp - 2 : Math.min(p.msp, p.sp + 15);
     if (m.boss && --m.tl <= 0) { if (p.auto) { p.auto = false; log("⏸️ Boss 討伐超時，已自動關閉爬塔模式！", "#fc8181"); } else log("⏳ 超時撤退！", "#fc8181"); spw(false); ui(); return; }
-    p.cnt++; let sum = getAllEqSum(), d = getAtk(), tg = "", cr = (p.job === "f" ? 30 : 0) + sum.crit + (p.eq.wp.ench === "crit" ? 15 : 0);
-    if (Math.random() * 100 < cr) { d *= 2; tg = "【暴擊】"; } else if (p.job === "w" && p.cnt % 4 === 0) { d = Math.floor(d * 2.5); tg = "【重擊】"; }
+    p.cnt++; let d = getAtk(), tg = "", cr = (p.job === "f" ? 30 : 0) + cachePanel.crit + (p.eq.wp.ench === "crit" ? 15 : 0);
+    if (Math.random() * 100 < cr) { d = Math.floor(d * (2 + (p.tal.cdmg || 0) * 0.25)); tg = "【暴擊】"; } else if (p.job === "w" && p.cnt % 4 === 0) { d = Math.floor(d * 2.5); tg = "【重擊】"; }
     if (p.eq.wp.ench === "bleed") { d += Math.max(1, Math.floor(m.hp * 0.02)); tg += "【嗜血】"; }
     hit(d); let mdmg = 0; if (m.hp > 0) { mdmg = calcTakenDmg(m.atk); p.hp -= mdmg; }
     log(tg + "造成 " + d + " 傷" + (mdmg > 0 ? " | 受 " + mdmg + " 傷" : ""));
     if (p.hp <= 0) { p.hp = 0; p.rest = 5; let loss = Math.floor(p.gd * 0.1); p.gd -= loss; if (p.auto) { p.auto = false; log("💀 血量歸零戰敗！損失 " + loss + " 幣，已自動關閉爬塔並休養 5 秒...", "#fc8181"); } else log("💀 血量歸零戰敗！損失 " + loss + " 幣，休養 5 秒...", "#fc8181"); if (m.boss) spw(false); }
-    sv(); ui();
+    if (tickCnt % 5 === 0) sv();
+    ui();
   }, 1000);
 }
 init();
