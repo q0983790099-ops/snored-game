@@ -1,0 +1,24 @@
+﻿[Script Info]
+; 《風的一年》地點字卡　1920x1080
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: 地點,Noto Serif TC Light,44,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB4000000,0,0,0,0,100,100,6,0,1,0,2,1,96,96,54,1
+Style: 年份,Noto Serif TC Light,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB4000000,0,0,0,0,100,100,30,0,1,0,3,8,0,0,300,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.50,0:00:03.00,地點,,0,0,0,,{\fad(500,500)}阿里山・嘉義\N{\fs28\fsp4}山櫻・紫斑蝶
+Dialogue: 0,0:00:06.00,0:00:09.00,地點,,0,0,0,,{\fad(500,500)}中央山脈\N{\fs28\fsp4}台灣藍鵲・水鹿
+Dialogue: 0,0:00:12.50,0:00:15.50,地點,,0,0,0,,{\fad(500,500)}七家灣溪・臺中\N{\fs28\fsp4}櫻花鉤吻鮭
+Dialogue: 0,0:00:18.50,0:00:21.00,地點,,0,0,0,,{\fad(500,500)}池上・臺東
+Dialogue: 0,0:00:23.50,0:00:25.50,地點,,0,0,0,,{\fad(500,500)}東海岸
+Dialogue: 0,0:00:26.50,0:00:28.50,地點,,0,0,0,,{\fad(500,500)}七股濕地・臺南\N{\fs28\fsp4}黑面琵鷺
+Dialogue: 0,0:00:29.50,0:00:32.00,地點,,0,0,0,,{\fad(500,500)}陽明山・臺北\N{\fs28\fsp4}芒草
+Dialogue: 0,0:00:34.50,0:00:37.00,地點,,0,0,0,,{\fad(500,500)}合歡山・南投
+Dialogue: 0,0:00:43.00,0:00:45.00,年份,,0,0,0,,{\fad(800,500)}2027
